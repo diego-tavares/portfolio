@@ -1,0 +1,74 @@
+/* The demo frame belongs to the portfolio; the product UI inside keeps its own colors. */
+.demo-page { background: #eef1f1; color: #202b31; }
+.demo-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 66px;
+  background: #0b1116f2;
+  color: #f4f5f2;
+  border-bottom: 1px solid #ffffff17;
+  backdrop-filter: blur(14px);
+}
+.demo-back { color: #f3a847; }
+.demo-brand, .demo-foot { color: #c0c9ca; }
+.demo-brand b { color: #f4f5f2; }
+.demo-hero { background: #eef1f1; padding-top: clamp(36px, 5vw, 62px); }
+.demo-eyebrow { color: #6d7a80; }
+.demo-data-note { color: #66757b; }
+.demo-container { max-width: 1580px; }
+.app-demo-window {
+  border: 1px solid #d3dadd;
+  border-radius: 8px;
+  box-shadow: 0 22px 60px #121e261a;
+  overflow: hidden;
+}
+.app-demo-window .app-shell { border-radius: 0; }
+.demo-feature-list span { background: #f9fbfa; color: #44535a; border-color: #d4dcde; }
+.demo-note { color: #64737a; line-height: 1.7; }
+.demo-foot { min-height: 60px; background: #0b1116; }
+.demo-foot a { color: #d6dfe0; }
+.demo-foot a:hover { color: #f3a847; }
+
+@media (max-width: 700px) {
+  .demo-top { height: 58px; }
+  .app-demo-window { height: 570px; min-height: 520px; }
+  .app-demo-window .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 29px 39px minmax(0, 1fr);
+  }
+  .app-demo-window .app-topbar { grid-column: 1; grid-row: 1; }
+  .app-demo-window .app-sidebar {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--app-line);
+    scrollbar-width: thin;
+  }
+  .app-demo-window .app-sidebar-title,
+  .app-demo-window .app-user { display: none; }
+  .app-demo-window .app-menu {
+    height: 29px;
+    width: max-content;
+    min-width: max-content;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 6px;
+    white-space: nowrap;
+  }
+  .app-demo-window .app-menu i { width: 10px; font-size: 9px; }
+  .app-demo-window .app-main { grid-column: 1; grid-row: 3; min-height: 0; }
+  .demo-feature-list { padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-back { transition: none; }
+}
