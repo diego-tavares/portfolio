@@ -5,29 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101820" />
     <meta name="description" content="Demonstração interativa de um dos sistemas de Diego Tavares, com informações fictícias." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Demonstração de produto — Diego Tavares" />
+    <meta property="og:description" content="Ambientes demonstrativos locais com dados fictícios." />
+    <meta name="twitter:card" content="summary" />
     <title>Demonstração do sistema · Diego Tavares</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261211.3" />
-    <link rel="stylesheet" href="app-ui.css?v=20261211.3" />
-    <link rel="stylesheet" href="solicita-demo.css?v=20261211.3" />
-    <link rel="stylesheet" href="solicita-tables.css?v=20261211.3" />
-    <link rel="stylesheet" href="multi-demo.css?v=20261211.3" />
-    <link rel="stylesheet" href="multi-demo-overrides.css?v=20261211.3" />
-    <link rel="stylesheet" href="demo-enhancements.css?v=20261211.3" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-    <script src="main.js?v=20261211.3" defer></script>
-    <script src="solicita-demo.js?v=20261211.3" defer></script>
-    <script src="multi-demo.js?v=20261211.3" defer></script>
-    <script src="demo.js?v=20261211.3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261214.4" />
+    <link rel="stylesheet" href="app-ui.css?v=20261214.4" />
+    <link rel="stylesheet" href="solicita-demo.css?v=20261214.4" />
+    <link rel="stylesheet" href="solicita-tables.css?v=20261214.4" />
+    <link rel="stylesheet" href="multi-demo.css?v=20261214.4" />
+    <link rel="stylesheet" href="multi-demo-overrides.css?v=20261214.4" />
+    <link rel="stylesheet" href="demo-enhancements.css?v=20261214.4" />
+    <link rel="stylesheet" href="motion-effects.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <script type="module" src="demo-entry.js"></script>
   </head>
   <body class="demo-page">
+    <div class="ambient-particles" id="ambient-particles" aria-hidden="true"></div>
     <header class="demo-top">
       <a class="demo-back" href="index.html#projetos"><span>←</span> Todos os sistemas</a>
-      <a class="demo-brand" href="index.html"><b>dt.</b> produto &amp; sistemas</a>
+      <div class="demo-top-actions"><button class="nav-command-trigger demo-command-trigger" type="button" data-command-open aria-haspopup="dialog" aria-controls="site-command"><span aria-hidden="true">⌕</span><span class="nav-command-label">Ir para</span><kbd>⌘ K</kbd></button><a class="demo-brand" href="index.html"><b>dt.</b> produto &amp; sistemas</a></div>
     </header>
+    <dialog class="command-dialog" id="site-command" aria-labelledby="command-title">
+      <div class="command-panel"><div class="command-heading"><div><span>ATALHO DE NAVEGAÇÃO</span><h2 id="command-title">Onde você quer chegar?</h2></div><button type="button" data-command-close aria-label="Fechar navegação">Esc</button></div>
+        <label class="command-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar uma seção</span><input id="command-search" type="search" placeholder="Busque sistemas, automação, dados…" autocomplete="off" aria-controls="command-results" /><kbd>ESC</kbd></label>
+        <div class="command-results" id="command-results" role="list"><a class="command-item" href="index.html#projetos" data-command-item role="listitem"><span>01</span><b>Sistemas e produtos</b><small>Sete soluções · demos locais</small><i>↗</i></a><a class="command-item" href="index.html#solucoes" data-command-item role="listitem"><span>02</span><b>Soluções corporativas</b><small>Microsoft 365 · automação · BI · infraestrutura</small><i>↗</i></a><a class="command-item" href="index.html#ia-aplicada" data-command-item role="listitem"><span>03</span><b>Inteligência artificial aplicada</b><small>IA no fluxo de engenharia</small><i>↗</i></a><a class="command-item" href="index.html#resultados" data-command-item role="listitem"><span>04</span><b>Experiência e resultados</b><small>Eficiência · liderança · operações</small><i>↗</i></a><a class="command-item" href="index.html#sobre" data-command-item role="listitem"><span>05</span><b>Sobre e método de trabalho</b><small>Do problema à evolução da solução</small><i>↗</i></a><a class="command-item" href="index.html#contato" data-command-item role="listitem"><span>06</span><b>Contato</b><small>Oportunidades · tecnologia · parcerias</small><i>↗</i></a></div><p class="command-group-title" data-command-product-label hidden>PRODUTOS E CASES</p><div class="command-products" id="command-products" role="list"></div><p class="command-empty" hidden>Nenhuma seção encontrada. Tente “sistemas”, “dados” ou “contato”.</p><p class="command-count" aria-live="polite">6 destinos</p><footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir <b>·</b> <kbd>Esc</kbd> fechar</span></footer>
+      </div>
+    </dialog>
     <main>
       <section class="demo-hero reveal is-visible">
         <div class="demo-eyebrow" id="demo-category"></div>

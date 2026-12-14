@@ -1,47 +1,7 @@
-const projects = [
-  {
-    id: "solicita", number: "01", name: "Solicita", brand: "Solicita", category: "COMPRAS · DECISÕES · PRAZOS",
-    tagline: "O que depende de você agora?",
-    description: "Solicitações, compras emergenciais e prestações de contas passam por etapas visíveis, decisões com histórico e atenção aos prazos.",
-    features: ["Decisões e prazos por alçada", "Triagem de solicitações abertas", "Pendências por módulo"],
-    nav: ["Painel", "Solicitações", "Compras emergenciais", "Recargas", "Prestação de Contas", "Análises"], previewView:"Painel",
-  },
-  {
-    id: "gdoc", number: "02", name: "gDoc", brand: "gDoc · Gestão de Documentos", category: "RH · ROTINAS · HISTÓRICO",
-    tagline: "A vida funcional, num só lugar.",
-    description: "Do prontuário e checklist documental às rotinas de benefícios, jornada, Fopag e processos trabalhistas do Orby.",
-    features: ["Cadastro e documentos por pessoa", "Benefícios, jornada e Fopag", "Indicadores e pendências operacionais"],
-    nav: ["Início", "gDoc", "Hub de Benefícios", "Orby", "Solicitações", "Logs"], previewView:"Início",
-  },
-  {
-    id: "academy", number: "03", name: "Academy", brand: "Academy", category: "APRENDIZAGEM · CURSOS · CERTIFICADOS",
-    tagline: "Aprender também pode ter um bom fluxo.",
-    description: "Uma jornada de capacitação com cursos, trilhas e lives, acompanhada por avaliações e certificados digitais verificáveis.",
-    features: ["Gestão de usuários e colaboradores", "Cursos e trilhas de aprendizagem", "Certificados e relatórios"],
-    nav: ["Dashboard", "Usuários", "Colaboradores", "Cursos", "Trilhas", "Certificados", "Cert. Dinâmicos", "Templates", "Palestrantes", "Sugestões", "Relatórios"], previewView:"Dashboard",
-  },
-  {
-    id: "prisma", number: "04", name: "Prisma", brand: "Prisma · Espaço de Pessoas", category: "PESSOAS · CULTURA · DESENVOLVIMENTO",
-    tagline: "Pessoas conectadas. Decisões mais claras.",
-    description: "Um painel de pessoas, humor, pesquisas, feedback e reuniões 1:1, com conteúdo conforme o perfil de acesso.",
-    features: ["Visão global da organização", "Pessoas, equipes e indicadores", "Pesquisas, feedback e desenvolvimento"],
-    nav: ["Visão geral", "Pessoas", "Em Destaque", "Último acesso", "Estrutura Organizacional", "Administração", "Feedback", "Reuniões 1:1", "Minhas avaliações", "Pesquisas", "Avaliações de desempenho", "PDI", "Conecta"], previewView:"Visão geral",
-  },
-  {
-    id: "mobiliza", number: "05", name: "Mobiliza", brand: "Mobiliza · Pessoas & Mobilização", category: "MOBILIZAÇÃO · ADMISSÃO · RECRUTAMENTO",
-    tagline: "Pessoas e etapas, com contexto.",
-    description: "Mobilizações avançam por documentação, exames, treinamentos e integração; requisições de pessoal e admissão completam o fluxo.",
-    features: ["Requisição, admissão e mobilização", "Visão da esteira de processos", "Acesso e etapas por perfil"],
-    nav: ["Início", "Requisição de Pessoal", "Admissão", "Mobilizações", "Colaboradores Mobilizados", "Indicadores"], previewView:"Início",
-  },
-  {
-    id: "atlas", number: "06", name: "ATLAS Assets", brand: "ATLAS · Tecnologia", category: "ATIVOS · HELP DESK · GOVERNANÇA",
-    tagline: "Ativos com histórico. Suporte com contexto.",
-    description: "O inventário de ativos conversa com o atendimento, os termos de responsabilidade e a governança de credenciais e licenças.",
-    features: ["Central de serviços e catálogo", "Solicitações e equipamentos", "Ativos, suporte e governança"],
-    nav: ["Início", "Dashboard", "Ativos", "Usuários Corporativos", "Governança de Segredos", "Help Desk", "Relatórios"], previewView:"Início",
-  },
-];
+import { animate, hover, inView, stagger } from "motion";
+
+const projects = window.portfolioData.projects;
+document.documentElement.classList.add("motion-ready");
 
 const personRows = [
   {name:"Pessoa 01", initials:"P1", cpf:"000.000.000-00", role:"Analista", salary:"R$ 0,00", cost:"Centro 001", date:"01/01/2025", docs:["✓","✓","!","✓","✓"]},
@@ -144,39 +104,53 @@ function renderApp(project, view="", detailed=false){
   return `<div class="app-shell app-${project.id}" data-system="${project.id}"><header class="app-topbar"><div class="app-logo"><span class="app-logo-mark">${project.brand.slice(0,2).toUpperCase()}</span>${project.brand}</div><div class="app-breadcrumb">${project.name} &nbsp;/&nbsp; ${active}</div><div class="app-top-actions"><span class="app-top-search">⌕ &nbsp;Buscar</span><span>♧</span>${avatar("DT")}</div></header><aside class="app-sidebar ${["gdoc","academy","prisma"].includes(project.id)?"dark-sidebar":""}"><div class="app-sidebar-title">${project.id==="mobiliza"?"WORKSPACE":"MENU"}</div>${project.nav.map((n,i)=>`<button class="app-menu ${n===active?"active":""}" data-view="${esc(n)}"><i>${icons[i%icons.length]}</i>${esc(n)}</button>`).join("")}<div class="app-user">${avatar("DT")}<span class="app-user-copy"><b>Diego Tavares</b><small>${project.id==="academy"?"Colaborador":"Administrador"}</small></span><span>⌄</span></div></aside><main class="app-main" data-app-content>${content}</main></div>`;
 }
 
+function projectHref(project){return project.demo?"demo.html?produto="+encodeURIComponent(project.id):"systems.html#"+project.id+"-case";}
+function casePreview(project){
+  const steps=project.caseStages.map((stage,index)=>'<li><span>'+String(index+1).padStart(2,"0")+'</span><b>'+esc(stage)+'</b></li>').join("");
+  return '<div class="case-preview" aria-label="'+esc(project.caseLabel)+'"><div class="case-preview-top"><span><i></i> CASE DE PRODUTO</span><b>'+esc(project.name)+'</b></div><p>'+esc(project.caseLabel)+'</p><h4>Um ciclo de gestão conectado</h4><ol>'+steps+'</ol><small>Representação conceitual do fluxo · sem captura de interface</small></div>';
+}
 function makeSlide(project){
-  return `<div class="app-demo-preview"><div class="app-demo-window">${renderApp(project,project.previewView||project.nav[0],false)}</div><a class="preview-open-overlay" href="demo.html?produto=${project.id}" aria-label="Abrir demonstração de ${esc(project.name)}"></a></div>`;
+  const href=projectHref(project);
+  if(!project.demo)return '<div class="app-demo-preview case-preview-wrap">'+casePreview(project)+'<a class="preview-open-overlay" href="'+href+'" aria-label="Conhecer o case '+esc(project.name)+'"></a></div>';
+  return '<div class="app-demo-preview"><div class="app-demo-window">'+renderApp(project,project.previewView||project.nav[0],false)+'</div><a class="preview-open-overlay" href="'+href+'" aria-label="Abrir demonstração de '+esc(project.name)+'"></a></div>';
 }
 function slideCopy(project){
-  return `<div class="project-meta"><span class="project-number">${project.number}</span><span>${project.category}</span></div><h3>${esc(project.name)}</h3><h4>${esc(project.tagline)}</h4><p>${esc(project.description)}</p><div class="carousel-features">${project.features.map(f=>`<span><i>✳</i>${esc(f)}</span>`).join("")}</div><a class="carousel-open" href="demo.html?produto=${project.id}">Explorar sistema <span>↗</span></a>`;
+  const features=project.features.map(f=>'<span><i>✳</i>'+esc(f)+'</span>').join("");
+  const action=project.demo?"Abrir demonstração":"Conhecer o case";
+  return '<div class="project-meta"><span class="project-number">'+project.number+'</span><span>'+project.category+'</span></div><h3>'+esc(project.name)+'</h3><h4>'+esc(project.tagline)+'</h4><p>'+esc(project.description)+'</p><div class="carousel-features">'+features+'</div><a class="carousel-open" href="'+projectHref(project)+'">'+action+' <span>↗</span></a>'+(project.demo?"":'<small class="carousel-case-note">'+esc(project.caseLabel)+'</small>');
 }
 
 const carouselEls={preview:document.querySelector("#carousel-preview"),copy:document.querySelector("#carousel-copy"),dots:document.querySelector("#carousel-dots"),counter:document.querySelector("#carousel-counter"),progress:document.querySelector("#carousel-progress"),wrap:document.querySelector("#project-carousel"),pause:document.querySelector("#carousel-pause")};
-let activeSlide=0, carouselTimer=null, slideTransition=null, paused=false, userPaused=false, hoverPaused=false, focusPaused=false, carouselInView=false, pointerInteraction=false;
+let activeSlide=0, carouselTimer=null, paused=false, userPaused=false, hoverPaused=false, focusPaused=false, carouselInView=false, pointerInteraction=false;
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function syncCarousel(){paused=userPaused||hoverPaused||focusPaused||document.hidden||!carouselInView;clearTimeout(carouselTimer);animateProgress();if(carouselEls.pause){carouselEls.pause.setAttribute("aria-pressed",String(userPaused));carouselEls.pause.setAttribute("aria-label",userPaused?"Retomar apresentação":"Pausar apresentação");carouselEls.pause.textContent=userPaused?"▶":"Ⅱ";}if(!paused&&!reducedMotion)carouselTimer=setTimeout(()=>showSlide(activeSlide+1),9000);}
 function animateProgress(){if(!carouselEls.progress)return;carouselEls.progress.classList.remove("playing");void carouselEls.progress.offsetWidth;if(!paused&&!reducedMotion)carouselEls.progress.classList.add("playing");}
 function startCarousel(){syncCarousel();}
+let slideSequence=0;
 function showSlide(index,manual=false){
   if(!carouselEls.preview)return;
-  clearTimeout(slideTransition);
+  const sequence=++slideSequence;
   clearTimeout(carouselTimer);
   activeSlide=(index+projects.length)%projects.length;
-  carouselEls.preview.classList.add("is-changing");carouselEls.copy.classList.add("is-changing");
-  slideTransition=window.setTimeout(()=>{
+  const swap=async()=>{
+    if(!reducedMotion && carouselEls.preview.innerHTML){
+      await Promise.all([carouselEls.preview,carouselEls.copy].map(node=>animate(node,{opacity:[1,0],y:[0,-10],scale:[1,.994]},{duration:.22,ease:[.4,0,.8,.6]}).finished.catch(()=>{})));
+      if(sequence!==slideSequence)return;
+    }
     const project=projects[activeSlide];
     carouselEls.preview.innerHTML=makeSlide(project);
     carouselEls.copy.innerHTML=slideCopy(project);
-    carouselEls.counter.innerHTML=`${project.number} <i>/</i> 06`;
+    const capture=carouselEls.preview.querySelector(".system-capture img");
+    if(capture&&!reducedMotion)animate(capture,{opacity:[.72,1],y:[7,0],scale:[.994,1]},{duration:.72,ease:[.22,1,.36,1]});
+    carouselEls.counter.innerHTML=project.number+' <i>/</i> '+String(projects.length).padStart(2,"0");
     carouselEls.dots.innerHTML=projects.map((p,i)=>`<button class="carousel-dot" type="button" aria-label="Mostrar ${esc(p.name)}" aria-pressed="${i===activeSlide}" data-slide="${i}"><span class="carousel-tab-number">${p.number}</span><span class="carousel-tab-name">${esc(p.name)}</span></button>`).join("");
     carouselEls.dots.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>showSlide(Number(b.dataset.slide),true)));
-    carouselEls.preview.classList.remove("is-changing");carouselEls.copy.classList.remove("is-changing");
-    if(window.gsap&&!reducedMotion){
-      gsap.fromTo(carouselEls.preview,{autoAlpha:0,y:14,scale:.992},{autoAlpha:1,y:0,scale:1,duration:.62,ease:"power3.out",overwrite:"auto"});
-      gsap.fromTo(carouselEls.copy.children,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.42,stagger:.045,ease:"power2.out",overwrite:"auto"});
-    }
+    if(reducedMotion){carouselEls.preview.style.opacity="1";carouselEls.copy.style.opacity="1";}
+    else await Promise.all([carouselEls.preview,carouselEls.copy].map((node,i)=>animate(node,{opacity:[0,1],y:[14,0],scale:[.994,1]},{duration:i?.62:.78,delay:i?.06:0,ease:[.22,1,.36,1]}).finished.catch(()=>{})));
+    if(sequence!==slideSequence)return;
     startCarousel();
-  },reducedMotion?0:320);
+  };
+  swap();
   if(manual)syncCarousel();
 }
 if(carouselEls.wrap){
@@ -189,42 +163,159 @@ if(carouselEls.wrap){
   document.addEventListener("visibilitychange",syncCarousel);
   carouselEls.pause?.addEventListener("click",()=>{userPaused=!userPaused;if(!userPaused){hoverPaused=false;focusPaused=false;}syncCarousel()});
   carouselEls.wrap.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft"){e.preventDefault();showSlide(activeSlide-1,true)}if(e.key==="ArrowRight"){e.preventDefault();showSlide(activeSlide+1,true)}});
-  if("IntersectionObserver" in window){
-    const carouselObserver=new IntersectionObserver(([entry])=>{carouselInView=entry.isIntersecting;syncCarousel()},{threshold:.28});
-    carouselObserver.observe(carouselEls.wrap);
-  }else carouselInView=true;
+  inView(carouselEls.wrap,()=>{
+    carouselInView=true;syncCarousel();
+    return ()=>{carouselInView=false;syncCarousel();};
+  },{amount:.28});
   document.querySelector("#carousel-prev").addEventListener("click",()=>showSlide(activeSlide-1,true));
   document.querySelector("#carousel-next").addEventListener("click",()=>showSlide(activeSlide+1,true));
   showSlide(0);
 }
+if(!reducedMotion&&matchMedia("(hover: hover) and (pointer: fine)").matches){
+  hover(".carousel-open, .carousel-controls button, .systems-all-link, .contact-button",element=>{
+    animate(element,{y:-2,scale:1.015},{duration:.2,ease:"easeOut"});
+    return ()=>animate(element,{y:0,scale:1},{duration:.28,ease:[.22,1,.36,1]});
+  });
+}
 
 const systemsGrid=document.querySelector("#systems-grid");
 if(systemsGrid){
-  systemsGrid.innerHTML=projects.map(project=>`<article class="system-card reveal">
-    <a class="system-card-screen" href="demo.html?produto=${project.id}" aria-label="Abrir demonstração de ${esc(project.name)}"><div class="system-card-mock">${renderApp(project,project.previewView||project.nav[0],false)}</div></a>
-    <div class="system-card-content">
-      <div class="system-card-meta"><span>${project.number}</span><span>${project.category}</span></div>
-      <h2>${esc(project.name)}</h2>
-      <h3>${esc(project.tagline)}</h3>
-      <p>${esc(project.description)}</p>
-      <a class="system-card-link" href="demo.html?produto=${project.id}">Explorar sistema <span>↗</span></a>
-    </div>
-  </article>`).join("");
+  systemsGrid.innerHTML=projects.map(project=>{
+    const href=projectHref(project);
+    const screen=project.demo?'<div class="system-card-mock">'+renderApp(project,project.previewView||project.nav[0],false)+'</div>':'<div class="system-card-case">'+casePreview(project)+'</div>';
+    const label=project.demo?"Abrir demonstração":"Conhecer o case";
+    const tech=[...project.technologies,...project.integrations.map(item=>"Integração: "+item),...(project.security||[])];
+    const detail=tech.length?'<ul>'+tech.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>':'<p>Detalhes de tecnologia não informados para este produto.</p>';
+    const searchText=[project.name,project.segment,project.category,project.tagline,project.description,...project.features].join(" ");
+    return '<article class="system-card reveal" id="project-'+esc(project.id)+'" data-segment="'+esc(project.segment)+'" data-search="'+esc(searchText)+'">'+
+      '<a class="system-card-screen '+(project.demo?"":"is-case-screen")+'" href="'+href+'" aria-label="'+label+' '+esc(project.name)+'">'+screen+'</a>'+
+      '<div class="system-card-content"><div class="system-card-meta"><span>'+project.number+'</span><span>'+esc(project.category)+'</span></div>'+
+      '<h2>'+esc(project.name)+'</h2><h3>'+esc(project.tagline)+'</h3><p>'+esc(project.description)+'</p>'+
+      '<details class="system-card-tech"><summary>Arquitetura, tecnologias e integrações</summary>'+detail+'</details>'+
+      '<a class="system-card-link" href="'+href+'">'+label+' <span>↗</span></a></div></article>';
+  }).join("");
+  const searchInput=document.querySelector("#systems-search");
+  const filterButtons=[...document.querySelectorAll("[data-system-filter]")];
+  const resultsLabel=document.querySelector("#systems-results");
+  const emptyState=document.querySelector("#systems-empty");
+  const cards=[...systemsGrid.querySelectorAll(".system-card")];
+  if(matchMedia("(hover: hover) and (pointer: fine)").matches){
+    cards.forEach(card=>{
+      let bounds;
+      card.addEventListener("pointerenter",()=>{bounds=card.getBoundingClientRect()},{passive:true});
+      card.addEventListener("pointermove",event=>{
+        if(!bounds)bounds=card.getBoundingClientRect();
+        card.style.setProperty("--spot-x",`${event.clientX-bounds.left}px`);
+        card.style.setProperty("--spot-y",`${event.clientY-bounds.top}px`);
+      },{passive:true});
+      card.addEventListener("pointerleave",()=>{bounds=null;card.style.removeProperty("--spot-x");card.style.removeProperty("--spot-y")},{passive:true});
+    });
+  }
+  let activeSegment="all";
+  const normalizeText=value=>String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim();
+  const updateCatalog=()=>{
+    const query=normalizeText(searchInput?.value||"");
+    let visible=0;
+    cards.forEach(card=>{
+      const matchesSegment=activeSegment==="all"||card.dataset.segment===activeSegment;
+      const matchesQuery=!query||normalizeText(card.dataset.search).includes(query);
+      const shouldShow=matchesSegment&&matchesQuery;
+      if(card.hidden===shouldShow){
+        card.hidden=!shouldShow;
+        if(shouldShow&&!reducedMotion)animate(card,{opacity:[0,1],y:[12,0],scale:[.99,1]},{duration:.42,ease:[.22,1,.36,1]});
+      }
+      if(shouldShow)visible++;
+    });
+    if(resultsLabel)resultsLabel.textContent=`${visible} ${visible===1?"produto encontrado":"produtos encontrados"}`;
+    if(emptyState)emptyState.hidden=visible!==0;
+  };
+  if(matchMedia("(hover: hover) and (pointer: fine)").matches){
+    hover(".system-card",element=>{
+      animate(element,{y:-4,borderColor:"#64757c",boxShadow:"0 22px 54px #02060950"},{duration:.24,ease:"easeOut"});
+      const image=element.querySelector(".system-card-screen img");
+      if(image)animate(image,{scale:1.012},{duration:.48,ease:[.22,1,.36,1]});
+      return ()=>{
+        animate(element,{y:0,borderColor:"#34424b",boxShadow:"0 16px 45px #02060930"},{duration:.32,ease:[.22,1,.36,1]});
+        if(image)animate(image,{scale:1},{duration:.42,ease:[.22,1,.36,1]});
+      };
+    });
+  }
+  searchInput?.addEventListener("input",updateCatalog);
+  filterButtons.forEach(button=>button.addEventListener("click",()=>{
+    activeSegment=button.dataset.systemFilter||"all";
+    filterButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    updateCatalog();
+  }));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){
+      event.preventDefault();searchInput?.focus();
+    }
+    if(event.key==="Escape"&&document.activeElement===searchInput&&searchInput.value){searchInput.value="";updateCatalog();}
+  });
+  updateCatalog();
+}
+document.querySelectorAll("[data-project-total]").forEach(node=>node.textContent=String(projects.length).padStart(2,"0"));
+
+const fattorCase=document.querySelector("#fattor-case");
+if(fattorCase){
+  const project=projects.find(item=>item.id==="fattor");
+  const flow=fattorCase.querySelector("[data-case-flow]");
+  const features=fattorCase.querySelector("[data-case-features]");
+  const technologies=fattorCase.querySelector("[data-case-technologies]");
+  const security=fattorCase.querySelector("[data-case-security]");
+  if(project&&flow)flow.innerHTML=project.caseStages.map((stage,index)=>'<li><span>'+String(index+1).padStart(2,"0")+'</span><b>'+esc(stage)+'</b></li>').join("");
+  if(project&&features)features.innerHTML=project.features.map(item=>'<li>'+esc(item)+'</li>').join("");
+  if(project&&technologies)technologies.innerHTML=project.technologies.map(item=>'<span>'+esc(item)+'</span>').join("");
+  if(project&&security)security.innerHTML=[...project.security,...project.integrations].map(item=>'<span>'+esc(item)+'</span>').join("");
 }
 
-document.querySelector("#year")?.replaceChildren(document.createTextNode(new Date().getFullYear()));
-const menuToggle=document.querySelector(".menu-toggle");
-menuToggle?.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!open));document.querySelector(".main-nav")?.classList.toggle("nav-open",!open)});
-document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("click",()=>{menuToggle?.setAttribute("aria-expanded","false");document.querySelector(".main-nav")?.classList.remove("nav-open")}));
+const data=window.portfolioData;
+const capabilityList=document.querySelector("#capability-list");
+if(capabilityList)capabilityList.innerHTML=data.corporateSolutions.map(area=>'<article class="capability-row" id="'+area.id+'"><span class="capability-number">'+area.number+'</span><div class="capability-copy"><h3>'+esc(area.title)+'</h3><p>'+esc(area.summary)+'</p></div><ul>'+area.capabilities.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul></article>').join("");
+const aiToolList=document.querySelector("#ai-tool-list");
+if(aiToolList)aiToolList.innerHTML=data.ai.tools.map(tool=>'<span>'+esc(tool)+'</span>').join("");
+const aiActivities=document.querySelector("#ai-activities");
+if(aiActivities)aiActivities.innerHTML=data.ai.activities.map((item,index)=>'<li><span>'+String(index+1).padStart(2,"0")+'</span>'+esc(item)+'</li>').join("");
+const resultList=document.querySelector("#result-list");
+if(resultList)resultList.innerHTML=data.results.map(item=>'<div class="result-row"><dt><strong>'+esc(item.value)+'</strong><span>'+esc(item.label)+'</span></dt><dd>'+esc(item.context)+'</dd></div>').join("");
+const leadershipList=document.querySelector("#leadership-list");
+if(leadershipList)leadershipList.innerHTML=data.experience.leadership.map(item=>'<li>'+esc(item)+'</li>').join("");
+const operationsSummary=document.querySelector("#operations-summary");
+if(operationsSummary)operationsSummary.textContent=data.experience.operations;
+const methodSteps=document.querySelector("#method-steps");
+if(methodSteps)methodSteps.innerHTML=data.method.map((item,index)=>'<li><span>'+String(index+1).padStart(2,"0")+'</span><div><h3>'+esc(item.title)+'</h3><p>'+esc(item.text)+'</p></div></li>').join("");
+const contactEmail=document.querySelector("#contact-email");
+if(contactEmail)contactEmail.href="mailto:"+data.contact.email;
+const contactEmailAddress=document.querySelector("#contact-email-address");
+if(contactEmailAddress){contactEmailAddress.href="mailto:"+data.contact.email;contactEmailAddress.querySelector("span").textContent=data.contact.email;}
+const contactLinkedin=document.querySelector("#contact-linkedin");
+if(contactLinkedin)contactLinkedin.href=data.contact.linkedin;
+const contactGithub=document.querySelector("#contact-github");
+if(contactGithub)contactGithub.href=data.contact.github;
 
-const revealTargets=[...document.querySelectorAll(".reveal:not(.is-visible)")];
-if(window.gsap&&window.ScrollTrigger&&!reducedMotion){
-  gsap.registerPlugin(ScrollTrigger);
-  revealTargets.forEach((el,index)=>gsap.fromTo(el,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.82,delay:Math.min(index%3,2)*.07,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
-  gsap.fromTo(".hero-product-frame",{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.9,delay:.25,ease:"power3.out"});
-}else{
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.14});
-  revealTargets.forEach(el=>revealObserver.observe(el));
+document.querySelector("#year")?.replaceChildren(document.createTextNode(new Date().getFullYear()));
+const revealGroups=["#systems-grid .system-card","#capability-list .capability-row","#ai-tool-list > *","#ai-activities > li","#result-list > .result-row","#leadership-list > li","#method-steps > li"];
+const groupedNodes=new Set();
+if(reducedMotion){document.querySelectorAll(".reveal").forEach(el=>el.classList.add("is-visible"));}
+else{
+  revealGroups.forEach(selector=>{
+    const nodes=[...document.querySelectorAll(selector)].filter(node=>!node.hidden);
+    if(nodes.length<2)return;
+    nodes.forEach(node=>groupedNodes.add(node));
+    const owner=nodes[0].parentElement;
+    if(!owner)return;
+    inView(owner,()=>{
+      nodes.forEach(node=>node.classList.add("is-visible"));
+      animate(nodes,{opacity:[0,1],y:[18,0]},{delay:stagger(.065,{startDelay:.04}),duration:.68,ease:[.22,1,.36,1]});
+    },{amount:.12});
+  });
+  document.querySelectorAll(".reveal:not(.is-visible)").forEach(el=>{
+    if(groupedNodes.has(el))return;
+    inView(el,()=>{
+      el.classList.add("is-visible");
+      animate(el,{opacity:[0,1],y:[20,0]},{duration:.72,ease:[.22,1,.36,1]});
+    },{amount:.14});
+  });
 }
 window.portfolioProjects=projects;
 window.renderPortfolioApp=renderApp;

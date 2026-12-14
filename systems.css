@@ -17,11 +17,9 @@
 .systems-data-note i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--accent); }
 .systems-catalog { padding-bottom: clamp(70px, 9vw, 120px); }
 .systems-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 21px; }
-.system-card { min-width: 0; overflow: hidden; border: 1px solid #34424b; background: #101920; box-shadow: 0 16px 45px #02060930; transition: transform .32s cubic-bezier(.2,.75,.25,1), border-color .28s, box-shadow .28s; }
-.system-card:hover { transform: translateY(-5px); border-color: #65747c; box-shadow: 0 24px 54px #02060970; }
+.system-card { min-width: 0; overflow: hidden; border: 1px solid #34424b; background: #101920; box-shadow: 0 16px 45px #02060930; }
 .system-card-screen { position: relative; display: block; aspect-ratio: 2.53; overflow: hidden; border-bottom: 1px solid #34424b; background: #f4f7f8; }
-.system-card-screen img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .7s cubic-bezier(.2,.75,.25,1), filter .5s; }
-.system-card:hover .system-card-screen img { transform: scale(1.012); filter: saturate(1.025); }
+.system-card-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .system-card-content { min-height: 260px; padding: 22px 23px 21px; display: flex; flex-direction: column; align-items: flex-start; }
 .system-card-meta { width: 100%; display: flex; align-items: center; gap: 11px; color: #aab6ba; font: 7px var(--mono); letter-spacing: .045em; }
 .system-card-meta span:first-child { color: var(--accent); font-size: 9px; }

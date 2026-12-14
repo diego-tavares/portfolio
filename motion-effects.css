@@ -1,0 +1,13 @@
+.ambient-particles { position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .58; }
+body > :not(.ambient-particles):not(.chapter-index):not(.site-header):not(.scroll-progress):not(.command-dialog):not(.skip-link) { position: relative; z-index: 1; }
+.motion-ready .reveal:not(.is-visible) { opacity: 0; }
+.reveal { opacity: 1; transform: none; transition: none; }
+.reveal.is-visible { opacity: 1; }
+.hero-product-frame { will-change: transform; }
+.carousel-preview, .carousel-copy { will-change: opacity, transform; }
+.carousel-preview.is-changing, .carousel-copy.is-changing { opacity: 1; transform: none; }
+.carousel-preview:not(.is-changing) .system-capture img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .reveal:not(.is-visible) { opacity: 1; }
+  .hero-product-frame, .carousel-preview, .carousel-copy { will-change: auto; }
+}

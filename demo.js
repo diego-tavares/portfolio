@@ -1,6 +1,6 @@
 const params = new URLSearchParams(location.search);
 const product = window.portfolioProjects?.find(p => p.id === params.get("produto"));
-if (!product) location.replace("index.html#projetos");
+if (!product || !product.demo) location.replace(product?.id==="fattor"?"systems.html#fattor-case":"index.html#projetos");
 else {
   document.title = `${product.name} · Demonstração interativa`;
   document.querySelector("#demo-category").textContent = product.category;

@@ -350,15 +350,12 @@ html { scroll-padding-top: 96px; }
 @media (min-width: 701px) { .projects-section { padding-top: clamp(52px, 6vw, 86px); } }
 
 /* Exact first-screen captures used across the hero, carousel and catalog. */
-.carousel-preview.is-changing { opacity: 0; transform: translateY(12px) scale(.992); }
 .system-capture-preview { display: flex; align-items: center; justify-content: center; padding: clamp(8px,1.2vw,16px); background: radial-gradient(ellipse at 50% 42%,#1b2931 0%,#101820 72%); }
 .system-capture { position: relative; width: 100%; height: 100%; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; }
 .system-capture img { display: block; width: 100%; height: auto; max-height: calc(100% - 21px); object-fit: contain; object-position: center; border: 1px solid #dce4e8; border-radius: 3px; background: #f4f7f8; box-shadow: 0 16px 40px #0003; }
 .system-capture figcaption { align-self: flex-start; display: flex; align-items: center; gap: 7px; color: #a7b3b8; font: 7px var(--mono); letter-spacing: .085em; }
 .system-capture figcaption span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px #f3a84788; }
 .carousel-wrap:has(.system-capture-preview) .carousel-stage { padding: clamp(9px,1.5vw,20px); }
-.carousel-preview:not(.is-changing) .system-capture img { animation: capture-arrive .72s cubic-bezier(.2,.75,.25,1) both; }
-@keyframes capture-arrive { from { opacity: .7; transform: translateY(6px) scale(.994); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .hero-product-screen { display: grid; place-items: center; background: #101920; }
 .hero-exact-screen { display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 700px) {

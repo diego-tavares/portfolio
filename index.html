@@ -4,52 +4,120 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101820" />
-    <meta name="description" content="Diego Tavares transforma burocracia em sistemas e dados. Produtos digitais para simplificar operações, dar clareza aos processos e devolver tempo às pessoas." />
-    <title>Diego Tavares — Sistemas para o trabalho acontecer</title>
+    <meta name="description" content="Diego Tavares é Analista de Sistemas e desenvolve soluções corporativas, integrações, automações e produtos digitais com foco em processos e dados." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Diego Tavares — Analista de Sistemas" />
+    <meta property="og:description" content="Desenvolvimento e integração de sistemas, automação, dados e gestão de tecnologia." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Diego Tavares — Analista de Sistemas" />
+    <meta name="twitter:description" content="Desenvolvimento e integração de sistemas, automação, dados e gestão de tecnologia." />
+    <title>Diego Tavares — Analista de Sistemas | Desenvolvimento e Integração</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261211.3" />
-    <link rel="stylesheet" href="app-ui.css?v=20261211.3" />
-    <link rel="stylesheet" href="portfolio-enhancements.css?v=20261211.3" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-    <script src="main.js?v=20261211.3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261214.4" />
+    <link rel="stylesheet" href="app-ui.css?v=20261214.4" />
+    <link rel="stylesheet" href="portfolio-enhancements.css?v=20261214.4" />
+    <link rel="stylesheet" href="professional-sections.css?v=20261214.4" />
+    <link rel="stylesheet" href="motion-effects.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <script type="module" src="portfolio-entry.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Diego Tavares",
+        "jobTitle": "Analista de Sistemas",
+        "description": "Profissional de tecnologia com atuação em desenvolvimento e integração de sistemas, automação, dados e gestão de TI.",
+        "email": "cdiegostavares@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/cdiegotavares/",
+          "https://github.com/diego-tavares"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#projetos">Pular para o conteúdo</a>
+    <div class="ambient-particles" id="ambient-particles" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-    <nav class="section-rail" data-section-rail aria-label="Navegar pelas seções">
-      <a href="#inicio" data-section-target="inicio" aria-label="Ir para o início" aria-current="location"><span>01</span><b>Início</b></a>
-      <a href="#projetos" data-section-target="projetos" aria-label="Ir para os sistemas"><span>02</span><b>Sistemas</b></a>
-      <a href="#visao" data-section-target="visao" aria-label="Ir para o método"><span>03</span><b>Método</b></a>
-      <a href="#contato" data-section-target="contato" aria-label="Ir para o contato"><span>04</span><b>Contato</b></a>
-    </nav>
+    <aside class="chapter-index" aria-label="Mapa do portfólio">
+      <span class="chapter-index-title">MAPA</span>
+      <nav class="section-rail" data-section-rail aria-label="Navegar pelos capítulos">
+        <a href="#inicio" data-section-target="inicio" aria-label="Ir para o início" aria-current="location"><span>01</span><b>Início</b></a>
+        <a href="#projetos" data-section-target="projetos" aria-label="Ir para sistemas"><span>02</span><b>Sistemas</b></a>
+        <span class="chapter-index-group">ESPECIALIDADES</span>
+        <a href="#solucoes" data-section-target="solucoes" aria-label="Ir para soluções corporativas"><span>03</span><b>Soluções</b></a>
+        <a href="#ia-aplicada" data-section-target="ia-aplicada" aria-label="Ir para inteligência artificial aplicada"><span>04</span><b>IA aplicada</b></a>
+        <span class="chapter-index-group">TRAJETÓRIA</span>
+        <a href="#resultados" data-section-target="resultados" aria-label="Ir para experiência e resultados"><span>05</span><b>Resultados</b></a>
+        <a href="#sobre" data-section-target="sobre" aria-label="Ir para sobre e método"><span>06</span><b>Método</b></a>
+        <a href="#contato" data-section-target="contato" aria-label="Ir para contato"><span>07</span><b>Contato</b></a>
+      </nav>
+    </aside>
     <header class="site-header">
       <a class="wordmark" href="#inicio" aria-label="Diego Tavares, início"><span class="wordmark-mark">dt<span>.</span></span><span class="wordmark-label">produto &amp; sistemas</span></a>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#projetos">Projetos <span>06</span></a>
-        <a href="#visao">Como penso</a>
-        <a href="#contato">Próximo passo <span class="arrow">↗</span></a>
+      <nav class="main-nav" id="primary-navigation" aria-label="Navegação principal">
+        <a class="nav-home" href="#inicio" data-section-link="inicio">Início</a>
+        <div class="nav-group">
+          <button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-work" data-nav-toggle>Atuação <span aria-hidden="true">⌄</span></button>
+          <div class="nav-submenu" id="nav-work" hidden>
+            <p>O QUE EU DESENVOLVO</p>
+            <a href="#projetos" data-section-link="projetos"><span>01</span><b>Sistemas e produtos</b><small>Aplicações feitas para resolver trabalho real</small></a>
+            <a href="#solucoes" data-section-link="solucoes"><span>02</span><b>Soluções corporativas</b><small>Integrações, automação, dados e Microsoft 365</small></a>
+            <a href="#ia-aplicada" data-section-link="ia-aplicada"><span>03</span><b>IA aplicada</b><small>Ferramentas generativas no processo de engenharia</small></a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-journey" data-nav-toggle>Trajetória <span aria-hidden="true">⌄</span></button>
+          <div class="nav-submenu nav-submenu-compact" id="nav-journey" hidden>
+            <p>EXPERIÊNCIA E MÉTODO</p>
+            <a href="#resultados" data-section-link="resultados"><span>04</span><b>Resultados e liderança</b><small>Impacto, eficiência e gestão</small></a>
+            <a href="#sobre" data-section-link="sobre"><span>05</span><b>Sobre e método</b><small>Como conecto problema, tecnologia e execução</small></a>
+          </div>
+        </div>
+        <a class="nav-contact-mobile" href="#contato" data-section-link="contato">Contato <span>↗</span></a>
       </nav>
-      <a class="header-cta" href="#projetos">Ver o que construí <span>↘</span></a>
-      <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false"><i></i><i></i></button>
+      <button class="nav-command-trigger" type="button" data-command-open aria-haspopup="dialog" aria-controls="site-command"><span aria-hidden="true">⌕</span><span class="nav-command-label">Ir para</span><kbd>⌘ K</kbd></button>
+      <a class="header-cta" href="#contato">Vamos conversar <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation"><i></i><i></i></button>
     </header>
 
-    <main>
+    <dialog class="command-dialog" id="site-command" aria-labelledby="command-title">
+      <div class="command-panel">
+        <div class="command-heading"><div><span>ATALHO DE NAVEGAÇÃO</span><h2 id="command-title">Onde você quer chegar?</h2></div><button type="button" data-command-close aria-label="Fechar navegação">Esc</button></div>
+        <label class="command-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar uma seção</span><input id="command-search" type="search" placeholder="Busque sistemas, automação, dados…" autocomplete="off" aria-controls="command-results" /><kbd>ESC</kbd></label>
+        <div class="command-results" id="command-results" role="list">
+          <a class="command-item" href="#projetos" data-command-item data-search="sistemas produtos solicita fattor gdoc prisma atlas mobiliza academy desenvolvimento software apps" role="listitem"><span>01</span><b>Sistemas e produtos</b><small>Sete soluções · demos locais</small><i>↗</i></a>
+          <a class="command-item" href="#solucoes" data-command-item data-search="soluções corporativas microsoft 365 sharepoint power automate apps bi power bi dados integração api automação infraestrutura segurança governança" role="listitem"><span>02</span><b>Soluções corporativas</b><small>Microsoft 365 · automação · BI · infraestrutura</small><i>↗</i></a>
+          <a class="command-item" href="#ia-aplicada" data-command-item data-search="inteligência artificial ia generativa chatgpt claude codex lovable engenharia requisitos código" role="listitem"><span>03</span><b>Inteligência artificial aplicada</b><small>IA no fluxo de engenharia</small><i>↗</i></a>
+          <a class="command-item" href="#resultados" data-command-item data-search="experiência resultados liderança gestão economia operações logística automações eficiência" role="listitem"><span>04</span><b>Experiência e resultados</b><small>Eficiência · liderança · operações</small><i>↗</i></a>
+          <a class="command-item" href="#sobre" data-command-item data-search="sobre método trabalho análise arquitetura desenvolvimento integração negócio validação" role="listitem"><span>05</span><b>Sobre e método de trabalho</b><small>Do problema à evolução da solução</small><i>↗</i></a>
+          <a class="command-item" href="#contato" data-command-item data-search="contato email linkedin github oportunidades parcerias conversa" role="listitem"><span>06</span><b>Contato</b><small>Oportunidades · tecnologia · parcerias</small><i>↗</i></a>
+        </div>
+        <p class="command-group-title" data-command-product-label hidden>PRODUTOS E CASES</p>
+        <div class="command-products" id="command-products" role="list"></div>
+        <p class="command-empty" hidden>Nenhuma seção encontrada. Tente “sistemas”, “dados” ou “contato”.</p>
+        <footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir <b>·</b> <kbd>Esc</kbd> fechar</span></footer>
+      </div>
+    </dialog>
+
+    <main id="main-content">
       <section class="hero section-shell" id="inicio">
         <div class="hero-copy reveal is-visible">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Diego Tavares <span class="eyebrow-divider">/</span> tecnologia aplicada ao trabalho</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Analista de Sistemas <span class="eyebrow-divider">/</span> desenvolvimento, integrações e automação</p>
           <h1>Eu transformo<br />burocracia em <em>sistemas</em><br />e dados<span class="period">.</span></h1>
           <div class="hero-bottom">
-            <p class="hero-description">Tiro processos do caminho e transformo trabalho confuso em sistemas claros, rastreáveis e úteis para quem decide.</p>
+            <p class="hero-description">Entendo o problema de negócio, desenho a solução e conecto sistemas, plataformas e dados para o trabalho avançar.</p>
             <a class="text-link" href="#projetos">Ver os sistemas <span>↓</span></a>
           </div>
         </div>
         <div class="hero-art reveal reveal-delay-2 is-visible" aria-label="Prévia da tela inicial do sistema Solicita">
           <div class="hero-product-frame"><div class="hero-product-heading"><span><i></i> TELA DO PRODUTO <b>/</b> SOLICITA</span><small>DEMONSTRAÇÃO LOCAL</small></div><div class="hero-product-screen" id="hero-app-preview" aria-hidden="true"></div></div>
           <a class="hero-product-link" href="demo.html?produto=solicita" aria-label="Explorar o sistema Solicita"></a>
-          <span class="hero-art-index">01 <b>/</b> 06 · UM FLUXO REAL, EM CONTEXTO</span>
+          <span class="hero-art-index">01 <b>/</b> <span data-project-total>07</span> · PRÉVIA DE DEMONSTRAÇÃO</span>
         </div>
         <div class="hero-foot"><span>PORTFÓLIO DE PRODUTOS</span><span>MENOS ATRITO. MAIS CLAREZA. <b>↓</b></span></div>
       </section>
@@ -68,33 +136,82 @@
 
       <section class="projects-section section-shell" id="projetos">
         <div class="section-heading reveal">
-          <div><p class="eyebrow"><span class="eyebrow-dot"></span> produtos em contexto</p><h2>Ideias que viraram<br /><em>ferramentas de verdade.</em></h2></div>
-          <p class="section-aside">Seis sistemas feitos para reduzir atrito e deixar o próximo passo claro.<span class="preview-disclaimer">Demonstrações navegáveis · dados fictícios</span></p>
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> análise e desenvolvimento de sistemas</p><h2>Produtos criados para<br /><em>resolver trabalho real.</em></h2></div>
+          <p class="section-aside">Sete soluções que conectam processos, pessoas e dados.<span class="preview-disclaimer">Demos locais com dados fictícios · Fattor apresentado como case</span></p>
         </div>
-        <div class="carousel-wrap reveal" id="project-carousel">
+        <div class="carousel-wrap reveal" id="project-carousel" role="region" aria-roledescription="carrossel" aria-label="Projetos do portfólio" tabindex="0">
           <div class="carousel-stage"><div class="carousel-preview" id="carousel-preview"></div><div class="carousel-hover-hint"><span>Ⅱ</span> passe o cursor para pausar</div></div>
           <div class="carousel-details">
             <div class="carousel-copy" id="carousel-copy"></div>
           </div>
-          <div class="carousel-controls"><div class="carousel-arrows"><button class="carousel-arrow" id="carousel-prev" aria-label="Projeto anterior">←</button><button class="carousel-arrow" id="carousel-next" aria-label="Próximo projeto">→</button></div><div class="carousel-dots" id="carousel-dots" role="group" aria-label="Escolher um sistema"></div><button class="carousel-pause" id="carousel-pause" type="button" aria-label="Pausar apresentação">Ⅱ</button><span class="carousel-counter" id="carousel-counter" aria-live="polite">01 <i>/</i> 06</span></div>
+          <div class="carousel-controls"><div class="carousel-arrows"><button class="carousel-arrow" id="carousel-prev" aria-label="Projeto anterior">←</button><button class="carousel-arrow" id="carousel-next" aria-label="Próximo projeto">→</button></div><div class="carousel-dots" id="carousel-dots" role="group" aria-label="Escolher um sistema"></div><button class="carousel-pause" id="carousel-pause" type="button" aria-label="Pausar apresentação">Ⅱ</button><span class="carousel-counter" id="carousel-counter" aria-live="polite">01 <i>/</i> <span data-project-total>07</span></span></div>
           <div class="carousel-progress"><span id="carousel-progress"></span></div>
+        </div>
+        <div class="systems-all-link-wrap reveal"><a class="systems-all-link" href="systems.html">Conhecer todos os sistemas <span>↗</span></a></div>
+      </section>
+
+      <section class="capabilities-section section-shell" id="solucoes" aria-labelledby="solutions-title">
+        <div class="editorial-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> soluções corporativas</p>
+          <h2 id="solutions-title">Tecnologia conectada<br />à <em>operação.</em></h2>
+          <p>Desenvolvimento é o eixo principal. A experiência com ambientes corporativos ajuda a integrar a solução à forma como a empresa trabalha.</p>
+        </div>
+        <div class="capability-list" id="capability-list"></div>
+        <div class="concept-flow reveal" aria-label="Fluxo conceitual de automação">
+          <div class="concept-flow-heading"><span>UM EXEMPLO DE AUTOMAÇÃO</span><small>Representação conceitual</small></div>
+          <ol><li><span>01</span><b>Necessidade operacional</b></li><li><span>02</span><b>Regras e aprovações</b></li><li><span>03</span><b>Integrações e automação</b></li><li><span>04</span><b>Retorno com histórico</b></li></ol>
+        </div>
+        <div class="data-flow reveal">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> dados e business intelligence</p><h3>De bases dispersas<br />a indicadores legíveis.</h3></div>
+          <ol aria-label="Fluxo conceitual de dados"><li>Fontes corporativas</li><li>SQL e Power Query</li><li>Modelo de dados</li><li>Indicadores em Power BI</li></ol>
+          <p>Mais de 10 dashboards construídos e implantados para apoiar o acompanhamento da operação e a tomada de decisão.</p>
         </div>
       </section>
 
-      <section class="thinking-section" id="visao">
-        <div class="thinking-inner section-shell">
-          <div class="thinking-kicker reveal"><span class="eyebrow-dot"></span> jeito de construir</div>
-          <div class="thinking-copy reveal reveal-delay-1"><h2>Não começo<br />pela tela.<br />Começo pelo <em>nó.</em></h2><div class="thinking-details"><p>Onde o trabalho trava? Quem precisa agir? Qual informação falta para a próxima decisão?</p><p>Mapeio o processo com quem vive a rotina. Depois desenho o fluxo, automatizo o que é repetitivo e torno os dados legíveis para decidir.</p><div class="principle-line"><span>ESCUTAR</span><b>→</b><span>MAPEAR</span><b>→</b><span>CONSTRUIR</span><b>→</b><span>EVOLUIR</span></div></div></div>
-          <div class="thinking-foot"><span>FERRAMENTAS COM UM MOTIVO PARA EXISTIR</span><span>NA PRÁTICA <b>↘</b></span></div>
+      <section class="ai-section section-shell" id="ia-aplicada" aria-labelledby="ai-title">
+        <div class="ai-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> inteligência artificial aplicada</p>
+          <h2 id="ai-title">IA como parte<br />do <em>processo de engenharia.</em></h2>
+          <p>Uso ferramentas generativas para ampliar minha capacidade de análise, desenvolvimento e resolução de problemas — com responsabilidade pelas decisões técnicas e pela qualidade da entrega.</p>
+          <div class="ai-tool-list" id="ai-tool-list" aria-label="Ferramentas utilizadas"></div>
+        </div>
+        <ol class="ai-activities reveal" id="ai-activities" aria-label="Aplicações no fluxo profissional"></ol>
+      </section>
+
+      <section class="results-section section-shell" id="resultados" aria-labelledby="results-title">
+        <div class="editorial-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> experiência, liderança e resultados</p>
+          <h2 id="results-title">Melhorias que aparecem<br />na <em>operação.</em></h2>
+          <p>Indicadores com contexto e limites explícitos, para mostrar o que mudou e onde foi medido.</p>
+        </div>
+        <dl class="result-list reveal" id="result-list"></dl>
+        <div class="experience-columns reveal">
+          <section><p class="eyebrow">GESTÃO E LIDERANÇA</p><ul id="leadership-list"></ul></section>
+          <section><p class="eyebrow">OPERAÇÕES E LOGÍSTICA</p><p id="operations-summary"></p></section>
+        </div>
+      </section>
+
+      <section class="method-section" id="sobre" aria-labelledby="method-title">
+        <div class="method-inner section-shell">
+          <div class="method-intro reveal">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> sobre · método de trabalho</p>
+            <h2 id="method-title">Não começo pela tela.<br />Começo pelo <em>problema.</em></h2>
+            <p>Sou Analista de Sistemas. Conecto entendimento do negócio, arquitetura, desenvolvimento e operação para construir ferramentas que resolvem uma necessidade concreta.</p>
+          </div>
+          <ol class="method-steps reveal" id="method-steps"></ol>
         </div>
       </section>
 
       <section class="contact-section section-shell" id="contato">
-        <div class="contact-top reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> próximo passo</p><span>IDEIA BOA MERECE UM FLUXO BOM.</span></div>
-        <div class="contact-main reveal reveal-delay-1"><h2>Tem um processo<br />pedindo <em>clareza?</em></h2><div class="contact-action"><p>Veja os fluxos por dentro e imagine o que poderia ficar mais simples na sua operação.</p><a class="contact-button" href="systems.html">Conhecer os sistemas <span>↗</span></a></div></div>
+        <div class="contact-top reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> contato</p><span>OPORTUNIDADES · TECNOLOGIA · PARCERIAS</span></div>
+        <div class="contact-main reveal reveal-delay-1"><h2>Vamos conversar<br />sobre o que pode <em>fluir?</em></h2><div class="contact-action"><p>Estou aberto a oportunidades profissionais, conversas sobre tecnologia, projetos e parcerias em sistemas, integrações e automação.</p><a class="contact-button" id="contact-email" href="mailto:cdiegostavares@gmail.com">Enviar e-mail <span>↗</span></a></div></div>
+        <nav class="contact-links reveal" aria-label="Canais profissionais">
+          <a id="contact-linkedin" href="https://www.linkedin.com/in/cdiegotavares/" target="_blank" rel="noreferrer noopener">LinkedIn <span>Perfil profissional ↗</span></a>
+          <a id="contact-github" href="https://github.com/diego-tavares" target="_blank" rel="noreferrer noopener">GitHub <span>Perfil de desenvolvimento ↗</span></a>
+          <a id="contact-email-address" href="mailto:cdiegostavares@gmail.com">E-mail <span>cdiegostavares@gmail.com</span></a>
+        </nav>
         <footer class="site-footer"><a class="wordmark" href="#inicio"><span class="wordmark-mark">dt<span>.</span></span><span class="wordmark-label">feito para facilitar</span></a><span>Diego Tavares © <span id="year"></span></span><a href="#inicio">VOLTAR AO TOPO ↑</a></footer>
       </section>
     </main>
-    <script src="portfolio-motion.js?v=20261211.3" defer></script>
   </body>
 </html>

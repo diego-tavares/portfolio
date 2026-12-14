@@ -4,38 +4,88 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1116" />
-    <meta name="description" content="Conheça os sistemas que transformam processos burocráticos em fluxos claros, rastreáveis e úteis." />
-    <title>Sistemas — Diego Tavares</title>
+    <meta name="description" content="Conheça sete produtos digitais de Diego Tavares em análise, desenvolvimento de sistemas, integração, automação e operações corporativas." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Sistemas e produtos — Diego Tavares" />
+    <meta property="og:description" content="Produtos digitais, demos locais e cases conceituais para processos corporativos." />
+    <meta name="twitter:card" content="summary" />
+    <title>Sistemas e produtos — Diego Tavares</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261211.3" />
-    <link rel="stylesheet" href="app-ui.css?v=20261211.3" />
-    <link rel="stylesheet" href="portfolio-enhancements.css?v=20261211.3" />
-    <link rel="stylesheet" href="systems.css?v=20261211.3" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-    <script src="main.js?v=20261211.3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261214.4" />
+    <link rel="stylesheet" href="app-ui.css?v=20261214.4" />
+    <link rel="stylesheet" href="portfolio-enhancements.css?v=20261214.4" />
+    <link rel="stylesheet" href="systems.css?v=20261214.4" />
+    <link rel="stylesheet" href="professional-sections.css?v=20261214.4" />
+    <link rel="stylesheet" href="motion-effects.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <script type="module" src="portfolio-entry.js"></script>
   </head>
   <body class="systems-page">
+    <div class="ambient-particles" id="ambient-particles" aria-hidden="true"></div>
     <a class="skip-link" href="#systems-grid">Pular para os sistemas</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <header class="site-header systems-header">
       <a class="wordmark" href="index.html#inicio" aria-label="Diego Tavares, início"><span class="wordmark-mark">dt<span>.</span></span><span class="wordmark-label">produto &amp; sistemas</span></a>
-      <nav class="main-nav" aria-label="Navegação principal"><a href="index.html#projetos">Portfólio</a><a href="index.html#visao">Como penso</a></nav>
-      <a class="header-cta" href="index.html#contato">Próximo passo <span>↗</span></a>
+      <nav class="main-nav" id="primary-navigation" aria-label="Navegação principal">
+        <a class="nav-home" href="index.html#inicio" data-section-link="inicio">Início</a>
+        <div class="nav-group"><button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-work" data-nav-toggle>Atuação <span aria-hidden="true">⌄</span></button><div class="nav-submenu" id="nav-work" hidden><p>O QUE EU DESENVOLVO</p><a href="index.html#projetos" data-section-link="projetos"><span>01</span><b>Sistemas e produtos</b><small>Aplicações feitas para resolver trabalho real</small></a><a href="index.html#solucoes" data-section-link="solucoes"><span>02</span><b>Soluções corporativas</b><small>Integrações, automação, dados e Microsoft 365</small></a><a href="index.html#ia-aplicada" data-section-link="ia-aplicada"><span>03</span><b>IA aplicada</b><small>Ferramentas generativas no processo de engenharia</small></a></div></div>
+        <div class="nav-group"><button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-journey" data-nav-toggle>Trajetória <span aria-hidden="true">⌄</span></button><div class="nav-submenu nav-submenu-compact" id="nav-journey" hidden><p>EXPERIÊNCIA E MÉTODO</p><a href="index.html#resultados" data-section-link="resultados"><span>04</span><b>Resultados e liderança</b><small>Impacto, eficiência e gestão</small></a><a href="index.html#sobre" data-section-link="sobre"><span>05</span><b>Sobre e método</b><small>Como conecto problema, tecnologia e execução</small></a></div></div>
+        <a class="nav-contact-mobile" href="index.html#contato" data-section-link="contato">Contato <span>↗</span></a>
+      </nav>
+      <button class="nav-command-trigger" type="button" data-command-open aria-haspopup="dialog" aria-controls="site-command"><span aria-hidden="true">⌕</span><span class="nav-command-label">Ir para</span><kbd>⌘ K</kbd></button>
+      <a class="header-cta" href="index.html#contato">Vamos conversar <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation"><i></i><i></i></button>
     </header>
+    <dialog class="command-dialog" id="site-command" aria-labelledby="command-title">
+      <div class="command-panel"><div class="command-heading"><div><span>ATALHO DE NAVEGAÇÃO</span><h2 id="command-title">Onde você quer chegar?</h2></div><button type="button" data-command-close aria-label="Fechar navegação">Esc</button></div>
+        <label class="command-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar uma seção</span><input id="command-search" type="search" placeholder="Busque sistemas, automação, dados…" autocomplete="off" aria-controls="command-results" /><kbd>ESC</kbd></label>
+        <div class="command-results" id="command-results" role="list"><a class="command-item" href="index.html#projetos" data-command-item role="listitem"><span>01</span><b>Sistemas e produtos</b><small>Sete soluções · demos locais</small><i>↗</i></a><a class="command-item" href="index.html#solucoes" data-command-item role="listitem"><span>02</span><b>Soluções corporativas</b><small>Microsoft 365 · automação · BI · infraestrutura</small><i>↗</i></a><a class="command-item" href="index.html#ia-aplicada" data-command-item role="listitem"><span>03</span><b>Inteligência artificial aplicada</b><small>IA no fluxo de engenharia</small><i>↗</i></a><a class="command-item" href="index.html#resultados" data-command-item role="listitem"><span>04</span><b>Experiência e resultados</b><small>Eficiência · liderança · operações</small><i>↗</i></a><a class="command-item" href="index.html#sobre" data-command-item role="listitem"><span>05</span><b>Sobre e método de trabalho</b><small>Do problema à evolução da solução</small><i>↗</i></a><a class="command-item" href="index.html#contato" data-command-item role="listitem"><span>06</span><b>Contato</b><small>Oportunidades · tecnologia · parcerias</small><i>↗</i></a></div><p class="command-group-title" data-command-product-label hidden>PRODUTOS E CASES</p><div class="command-products" id="command-products" role="list"></div><p class="command-empty" hidden>Nenhuma seção encontrada. Tente “sistemas”, “dados” ou “contato”.</p><p class="command-count" aria-live="polite">6 destinos</p><footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir <b>·</b> <kbd>Esc</kbd> fechar</span></footer>
+      </div>
+    </dialog>
     <main class="systems-main">
       <section class="systems-intro section-shell">
-        <div class="systems-intro-top"><a class="systems-back" href="index.html#projetos"><span>←</span> Voltar ao portfólio</a><span class="systems-count">PORTFÓLIO DE PRODUTOS <i>·</i> 06 SISTEMAS</span></div>
-        <div class="systems-intro-copy"><div><p class="eyebrow"><span class="eyebrow-dot"></span> produtos em contexto</p><h1>Seis formas de fazer<br />o trabalho <em>fluir.</em></h1></div><p>Da primeira solicitação ao dado que orienta a próxima decisão: sistemas pensados para tirar atrito da rotina.</p></div>
-        <p class="systems-data-note"><i></i> Demonstrações navegáveis com dados fictícios</p>
+        <div class="systems-intro-top"><a class="systems-back" href="index.html#projetos"><span>←</span> Voltar ao portfólio</a><span class="systems-count">PORTFÓLIO DE PRODUTOS <i>·</i> <span data-project-total>07</span> SOLUÇÕES</span></div>
+        <div class="systems-intro-copy"><div><p class="eyebrow"><span class="eyebrow-dot"></span> análise e desenvolvimento de sistemas</p><h1>Produtos que fazem<br />o trabalho <em>fluir.</em></h1></div><p>Da compra ao contrato, da jornada de pessoas à decisão baseada em dados: soluções para desafios concretos de operação.</p></div>
+        <p class="systems-data-note"><i></i> Seis demonstrações locais com dados fictícios · Fattor apresentado como case conceitual</p>
       </section>
       <section class="systems-catalog section-shell" aria-label="Catálogo de sistemas">
+        <div class="systems-toolbar">
+          <label class="systems-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar produtos</span><input id="systems-search" type="search" placeholder="Buscar por produto, área ou funcionalidade" autocomplete="off" aria-controls="systems-grid" /><kbd>/</kbd></label>
+          <div class="systems-filters" role="group" aria-label="Filtrar produtos por área">
+            <button type="button" data-system-filter="all" aria-pressed="true" aria-controls="systems-grid">Todos</button>
+            <button type="button" data-system-filter="Operações" aria-pressed="false" aria-controls="systems-grid">Operações</button>
+            <button type="button" data-system-filter="Pessoas" aria-pressed="false" aria-controls="systems-grid">Pessoas</button>
+            <button type="button" data-system-filter="Tecnologia" aria-pressed="false" aria-controls="systems-grid">Tecnologia</button>
+            <button type="button" data-system-filter="Treinamento" aria-pressed="false" aria-controls="systems-grid">Treinamento</button>
+          </div>
+        </div>
+        <p class="systems-results" id="systems-results" aria-live="polite"></p>
         <div class="systems-grid" id="systems-grid"></div>
+        <p class="systems-empty" id="systems-empty" hidden>Nenhum produto encontrado. Revise os termos ou limpe os filtros.</p>
+      </section>
+      <section class="fattor-case-section section-shell" id="fattor-case" aria-labelledby="fattor-case-title">
+        <div class="fattor-case-intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> case conceitual · sem demo navegável</p>
+          <h2 id="fattor-case-title">Fattor: contratos, operações<br />e <em>resultado conectado.</em></h2>
+          <p>Uma plataforma para acompanhar receita contratada, execução, custos e resultado no mesmo ciclo de gestão.</p>
+        </div>
+        <div class="fattor-flow-wrap">
+          <p class="eyebrow">VISÃO CONCEITUAL DO CICLO</p>
+          <ol class="fattor-flow" data-case-flow aria-label="Etapas conceituais do Fattor"></ol>
+          <small>Diagrama conceitual construído a partir do escopo descrito; não representa uma captura de tela do produto.</small>
+        </div>
+        <div class="fattor-case-details">
+          <div><h3>O que organiza</h3><ul data-case-features></ul></div>
+          <div><h3>Arquitetura informada</h3><div class="case-tags" data-case-technologies></div></div>
+          <div><h3>Governança e integrações</h3><div class="case-tags" data-case-security></div></div>
+        </div>
+        <p class="case-contribution">Contribuição individual: análise, arquitetura, desenvolvimento, integrações e validação do fluxo de ponta a ponta.</p>
       </section>
       <footer class="systems-footer section-shell"><a class="wordmark" href="index.html#inicio"><span class="wordmark-mark">dt<span>.</span></span><span class="wordmark-label">feito para facilitar</span></a><span>Diego Tavares © <span id="year"></span></span><a href="index.html#contato">VAMOS CONVERSAR <b>↗</b></a></footer>
     </main>
-    <script src="portfolio-motion.js?v=20261211.3" defer></script>
   </body>
 </html>
