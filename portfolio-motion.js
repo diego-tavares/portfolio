@@ -18,6 +18,7 @@ const topLinks = [...document.querySelectorAll("[data-section-link]")];
 const sections = sectionLinks.map(link => document.getElementById(link.dataset.sectionTarget)).filter(Boolean);
 if (sections.length) {
   let activeId = "";
+  let brandLabelToken = 0;
   const updateActiveSection = () => {
     const marker = Math.max(112, Math.min(innerHeight * .38, 340));
     let current = sections[0];
@@ -36,6 +37,27 @@ if (sections.length) {
       if (link.dataset.sectionLink === activeId) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
+    const sectionLabels = {
+      inicio: "produto & sistemas",
+      principios: "princípios",
+      projetos: "sistemas e produtos",
+      solucoes: "soluções corporativas",
+      "ia-aplicada": "IA aplicada",
+      resultados: "experiência & resultados",
+      sobre: "método de trabalho",
+      contato: "contato",
+    };
+    const brandLabel = document.querySelector(".site-header .wordmark-label");
+    const nextBrandLabel = sectionLabels[activeId] || sectionLabels.inicio;
+    if (brandLabel && brandLabel.textContent !== nextBrandLabel) {
+      const token = ++brandLabelToken;
+      if (reducedMotion.matches) brandLabel.textContent = nextBrandLabel;
+      else animate(brandLabel, { opacity: [1, 0] }, { duration: .12 }).finished.then(() => {
+        if (token !== brandLabelToken) return;
+        brandLabel.textContent = nextBrandLabel;
+        animate(brandLabel, { opacity: [0, 1] }, { duration: .18, ease: [.22, 1, .36, 1] });
+      });
+    }
     document.querySelectorAll(".nav-group").forEach(group => {
       const active = group.querySelector(`[data-section-link="${activeId}"]`);
       group.classList.toggle("has-active", !!active);

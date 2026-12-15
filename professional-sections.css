@@ -78,6 +78,16 @@ main[id], section[id] { scroll-margin-top: 94px; }
 .method-steps h3 { margin: 0 0 3px; color: #f0f3f4; font-size: 13px; font-weight: 500; }
 .method-steps p { margin: 0; color: #aebcc1; font-size: 10px; line-height: 1.75; }
 
+/* Ambient neon wash replaces the retired circuit animation. */
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 58% 48% at 82% 8%, rgba(242, 163, 64, .13), transparent 74%),
+    radial-gradient(ellipse 52% 58% at 12% 62%, rgba(20, 106, 123, .13), transparent 76%),
+    linear-gradient(145deg, #0b1117 0%, #101820 56%, #131b20 100%);
+  background-attachment: fixed;
+}
+
 .contact-main h2 { max-width: 900px; }
 .contact-action { max-width: 420px; }
 .contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 18px 0 30px; border-top: 1px solid #ffffff20; }
@@ -168,6 +178,47 @@ main[id], section[id] { scroll-margin-top: 94px; }
 .menu-toggle[aria-expanded="true"] i:first-child { transform: translateY(3px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] i:last-child { transform: translateY(-3px) rotate(-45deg); }
 .menu-toggle:focus-visible, .main-nav a:focus-visible, .contact-links a:focus-visible, .systems-all-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Reading scale: keep interface mockups compact while making portfolio copy easy to scan. */
+.hero-description,
+.principles-intro > p:not(.eyebrow),
+.principle-item p,
+.section-aside,
+.carousel-copy > p,
+.carousel-features,
+.editorial-heading > p:last-child,
+.capability-copy p,
+.capability-row ul,
+.data-flow > p,
+.data-flow li,
+.ai-copy > p:not(.eyebrow),
+.ai-activities li,
+.result-row dt span,
+.result-row dd,
+.experience-columns ul,
+.experience-columns section > p:last-child,
+.method-intro > p:last-child,
+.method-steps p,
+.contact-action p,
+.contact-links a,
+.contact-links span { font-size: clamp(14px, .98vw, 16px); }
+
+.text-link, .systems-all-link, .carousel-open, .contact-button { font-size: 14px; }
+.main-nav > a, .nav-group-trigger { font-size: 14px; }
+
+@media (min-width: 1201px) {
+  .section-shell { padding-left: clamp(150px, calc(var(--pad) + 54px), 220px); }
+}
+@media (max-width: 700px) {
+  .hero-description, .principles-intro > p:not(.eyebrow), .principle-item p,
+  .section-aside, .carousel-copy > p, .carousel-features,
+  .editorial-heading > p:last-child, .capability-copy p, .capability-row ul,
+  .data-flow > p, .data-flow li, .ai-copy > p:not(.eyebrow), .ai-activities li,
+  .result-row dt span, .result-row dd, .experience-columns ul,
+  .experience-columns section > p:last-child, .method-intro > p:last-child,
+  .method-steps p, .contact-action p, .contact-links a, .contact-links span { font-size: 14px; }
+  .hero-description { max-width: 38ch; }
+}
 @media (max-width: 1200px) {
   .site-header { position: sticky; }
   .site-header .header-cta { display: none; }

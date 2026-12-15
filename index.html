@@ -40,21 +40,22 @@
     </script>
   </head>
   <body>
-    <div class="ambient-particles" id="ambient-particles" aria-hidden="true"></div>
+    <div class="ambient-circuits" id="ambient-circuits" data-feature-state="obsolete" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <aside class="chapter-index" aria-label="Mapa do portfólio">
       <span class="chapter-index-title">MAPA</span>
       <nav class="section-rail" data-section-rail aria-label="Navegar pelos capítulos">
         <a href="#inicio" data-section-target="inicio" aria-label="Ir para o início" aria-current="location"><span>01</span><b>Início</b></a>
-        <a href="#projetos" data-section-target="projetos" aria-label="Ir para sistemas"><span>02</span><b>Sistemas</b></a>
+        <a href="#principios" data-section-target="principios" aria-label="Ir para princípios"><span>02</span><b>Princípios</b></a>
+        <a href="#projetos" data-section-target="projetos" aria-label="Ir para sistemas"><span>03</span><b>Sistemas</b></a>
         <span class="chapter-index-group">ESPECIALIDADES</span>
-        <a href="#solucoes" data-section-target="solucoes" aria-label="Ir para soluções corporativas"><span>03</span><b>Soluções</b></a>
-        <a href="#ia-aplicada" data-section-target="ia-aplicada" aria-label="Ir para inteligência artificial aplicada"><span>04</span><b>IA aplicada</b></a>
+        <a href="#solucoes" data-section-target="solucoes" aria-label="Ir para soluções corporativas"><span>04</span><b>Soluções</b></a>
+        <a href="#ia-aplicada" data-section-target="ia-aplicada" aria-label="Ir para inteligência artificial aplicada"><span>05</span><b>IA aplicada</b></a>
         <span class="chapter-index-group">TRAJETÓRIA</span>
-        <a href="#resultados" data-section-target="resultados" aria-label="Ir para experiência e resultados"><span>05</span><b>Resultados</b></a>
-        <a href="#sobre" data-section-target="sobre" aria-label="Ir para sobre e método"><span>06</span><b>Método</b></a>
-        <a href="#contato" data-section-target="contato" aria-label="Ir para contato"><span>07</span><b>Contato</b></a>
+        <a href="#resultados" data-section-target="resultados" aria-label="Ir para experiência e resultados"><span>06</span><b>Resultados</b></a>
+        <a href="#sobre" data-section-target="sobre" aria-label="Ir para sobre e método"><span>07</span><b>Método</b></a>
+        <a href="#contato" data-section-target="contato" aria-label="Ir para contato"><span>08</span><b>Contato</b></a>
       </nav>
     </aside>
     <header class="site-header">
@@ -65,9 +66,10 @@
           <button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-work" data-nav-toggle>Atuação <span aria-hidden="true">⌄</span></button>
           <div class="nav-submenu" id="nav-work" hidden>
             <p>O QUE EU DESENVOLVO</p>
-            <a href="#projetos" data-section-link="projetos"><span>01</span><b>Sistemas e produtos</b><small>Aplicações feitas para resolver trabalho real</small></a>
-            <a href="#solucoes" data-section-link="solucoes"><span>02</span><b>Soluções corporativas</b><small>Integrações, automação, dados e Microsoft 365</small></a>
-            <a href="#ia-aplicada" data-section-link="ia-aplicada"><span>03</span><b>IA aplicada</b><small>Ferramentas generativas no processo de engenharia</small></a>
+            <a href="#principios" data-section-link="principios"><span>01</span><b>Princípios</b><small>Como processos e dados viram soluções úteis</small></a>
+            <a href="#projetos" data-section-link="projetos"><span>02</span><b>Sistemas e produtos</b><small>Aplicações feitas para resolver trabalho real</small></a>
+            <a href="#solucoes" data-section-link="solucoes"><span>03</span><b>Soluções corporativas</b><small>Integrações, automação, dados e Microsoft 365</small></a>
+            <a href="#ia-aplicada" data-section-link="ia-aplicada"><span>04</span><b>IA aplicada</b><small>Ferramentas generativas no processo de engenharia</small></a>
           </div>
         </div>
         <div class="nav-group">
@@ -90,12 +92,13 @@
         <div class="command-heading"><div><span>ATALHO DE NAVEGAÇÃO</span><h2 id="command-title">Onde você quer chegar?</h2></div><button type="button" data-command-close aria-label="Fechar navegação">Esc</button></div>
         <label class="command-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar uma seção</span><input id="command-search" type="search" placeholder="Busque sistemas, automação, dados…" autocomplete="off" aria-controls="command-results" /><kbd>ESC</kbd></label>
         <div class="command-results" id="command-results" role="list">
-          <a class="command-item" href="#projetos" data-command-item data-search="sistemas produtos solicita fattor gdoc prisma atlas mobiliza academy desenvolvimento software apps" role="listitem"><span>01</span><b>Sistemas e produtos</b><small>Sete soluções · demos locais</small><i>↗</i></a>
-          <a class="command-item" href="#solucoes" data-command-item data-search="soluções corporativas microsoft 365 sharepoint power automate apps bi power bi dados integração api automação infraestrutura segurança governança" role="listitem"><span>02</span><b>Soluções corporativas</b><small>Microsoft 365 · automação · BI · infraestrutura</small><i>↗</i></a>
-          <a class="command-item" href="#ia-aplicada" data-command-item data-search="inteligência artificial ia generativa chatgpt claude codex lovable engenharia requisitos código" role="listitem"><span>03</span><b>Inteligência artificial aplicada</b><small>IA no fluxo de engenharia</small><i>↗</i></a>
-          <a class="command-item" href="#resultados" data-command-item data-search="experiência resultados liderança gestão economia operações logística automações eficiência" role="listitem"><span>04</span><b>Experiência e resultados</b><small>Eficiência · liderança · operações</small><i>↗</i></a>
-          <a class="command-item" href="#sobre" data-command-item data-search="sobre método trabalho análise arquitetura desenvolvimento integração negócio validação" role="listitem"><span>05</span><b>Sobre e método de trabalho</b><small>Do problema à evolução da solução</small><i>↗</i></a>
-          <a class="command-item" href="#contato" data-command-item data-search="contato email linkedin github oportunidades parcerias conversa" role="listitem"><span>06</span><b>Contato</b><small>Oportunidades · tecnologia · parcerias</small><i>↗</i></a>
+          <a class="command-item" href="#principios" data-command-item data-search="princípios processo fluxo dados burocracia" role="listitem"><span>01</span><b>Princípios</b><small>Como processos e dados viram soluções úteis</small><i>↗</i></a>
+          <a class="command-item" href="#projetos" data-command-item data-search="sistemas produtos solicita fattor gdoc prisma atlas mobiliza academy desenvolvimento software apps" role="listitem"><span>02</span><b>Sistemas e produtos</b><small>Sete soluções · demos locais</small><i>↗</i></a>
+          <a class="command-item" href="#solucoes" data-command-item data-search="soluções corporativas microsoft 365 sharepoint power automate apps bi power bi dados integração api automação infraestrutura segurança governança" role="listitem"><span>04</span><b>Soluções corporativas</b><small>Microsoft 365 · automação · BI · infraestrutura</small><i>↗</i></a>
+          <a class="command-item" href="#ia-aplicada" data-command-item data-search="inteligência artificial ia generativa chatgpt claude codex lovable engenharia requisitos código" role="listitem"><span>05</span><b>Inteligência artificial aplicada</b><small>IA no fluxo de engenharia</small><i>↗</i></a>
+          <a class="command-item" href="#resultados" data-command-item data-search="experiência resultados liderança gestão economia operações logística automações eficiência" role="listitem"><span>06</span><b>Experiência e resultados</b><small>Eficiência · liderança · operações</small><i>↗</i></a>
+          <a class="command-item" href="#sobre" data-command-item data-search="sobre método trabalho análise arquitetura desenvolvimento integração negócio validação" role="listitem"><span>07</span><b>Sobre e método de trabalho</b><small>Do problema à evolução da solução</small><i>↗</i></a>
+          <a class="command-item" href="#contato" data-command-item data-search="contato email linkedin github oportunidades parcerias conversa" role="listitem"><span>08</span><b>Contato</b><small>Oportunidades · tecnologia · parcerias</small><i>↗</i></a>
         </div>
         <p class="command-group-title" data-command-product-label hidden>PRODUTOS E CASES</p>
         <div class="command-products" id="command-products" role="list"></div>
@@ -124,7 +127,7 @@
 
       <section class="manifesto-strip" aria-label="Princípios"><div><span>01</span> Menos retrabalho.</div><div><span>02</span> Mais rastreabilidade.</div><div><span>03</span> Decisões com contexto.</div></section>
 
-      <section class="principles-section section-shell" aria-labelledby="principles-title">
+      <section class="principles-section section-shell" id="principios" aria-labelledby="principles-title">
         <div class="principles-intro reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> do problema ao produto</p><h2 id="principles-title">Burocracia não se resolve<br />com <em>mais uma planilha.</em></h2><p>O trabalho muda quando cada pessoa entende o que precisa fazer, onde está a informação e qual é o próximo passo.</p></div>
         <div class="principle-list" role="list">
           <article class="principle-item reveal" role="listitem"><span class="principle-number">01</span><div><h3>Organizar o fluxo</h3><p>Etapas, responsáveis e prazos deixam de depender de memória e cobrança.</p></div><span class="principle-mark" aria-hidden="true">↗</span></article>

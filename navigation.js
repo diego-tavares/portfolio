@@ -16,9 +16,9 @@ document.querySelectorAll(".site-header").forEach(header => {
     if (!open) closeGroups();
     if (open) {
       nav.classList.add("nav-open");
-      if (!reducedMotion) await animate(nav, { opacity: [0, 1], y: [-8, 0] }, { duration: .3, ease }).finished.catch(() => {});
+      if (!reducedMotion) await animate(nav, { opacity: [0, 1], y: [-10, 0], scale: [.985, 1] }, { duration: .32, ease }).finished.catch(() => {});
     } else if (nav.classList.contains("nav-open") && !reducedMotion && matchMedia("(max-width: 1200px)").matches) {
-      await animate(nav, { opacity: [1, 0], y: [0, -6] }, { duration: .18, ease: [ .4, 0, 1, 1 ] }).finished.catch(() => {});
+      await animate(nav, { opacity: [1, 0], y: [0, -5], scale: [1, .99] }, { duration: .18, ease: [ .4, 0, 1, 1 ] }).finished.catch(() => {});
       if (token !== menuToken) return;
       nav.classList.remove("nav-open");
       nav.style.removeProperty("opacity");
@@ -45,7 +45,7 @@ document.querySelectorAll(".site-header").forEach(header => {
     trigger.setAttribute("aria-expanded", "false");
     group.classList.remove("is-open");
     if (!reducedMotion) animate(trigger.querySelector("span"), { rotate: 0 }, { duration: .18, ease });
-    if (!reducedMotion) await animate(panel, { opacity: [1, 0], y: [0, -7] }, { duration: .16, ease: [.4, 0, 1, 1] }).finished.catch(() => {});
+    if (!reducedMotion) await animate(panel, { opacity: [1, 0], y: [0, -5], scale: [1, .99] }, { duration: .16, ease: [.4, 0, 1, 1] }).finished.catch(() => {});
     if (Number(panel.dataset.motionToken) !== token) return;
     panel.hidden = true;
     panel.style.removeProperty("opacity");
@@ -69,7 +69,7 @@ document.querySelectorAll(".site-header").forEach(header => {
       trigger.setAttribute("aria-expanded", "true");
       if (!reducedMotion) {
         animate(trigger.querySelector("span"), { rotate: 180 }, { duration: .18, ease });
-        await animate(panel, { opacity: [0, 1], y: [-8, 0] }, { duration: .26, ease }).finished.catch(() => {});
+        await animate(panel, { opacity: [0, 1], y: [-9, 0], scale: [.985, 1] }, { duration: .3, ease }).finished.catch(() => {});
         animate([...panel.querySelectorAll("a")], { opacity: [0, 1], y: [6, 0] }, { delay: stagger(.035), duration: .24, ease });
       }
     });
@@ -186,6 +186,7 @@ if (dialog) {
     items.forEach(item => {
       const target = item.getAttribute("href")?.split("#").pop();
       const aliases = {
+        principios: "princípios processo fluxo dados burocracia trabalho",
         projetos: "sistemas produtos solicita fattor gdoc prisma atlas mobiliza academy desenvolvimento software aplicações",
         solucoes: "microsoft 365 sharepoint power automate power apps business intelligence power bi dados sql infraestrutura segurança governança integração api automação processos",
         "ia-aplicada": "inteligência artificial ia generativa chatgpt claude codex lovable engenharia requisitos código",

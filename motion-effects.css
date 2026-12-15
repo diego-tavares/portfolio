@@ -1,5 +1,14 @@
-.ambient-particles { position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .58; }
-body > :not(.ambient-particles):not(.chapter-index):not(.site-header):not(.scroll-progress):not(.command-dialog):not(.skip-link) { position: relative; z-index: 1; }
+.ambient-circuits { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; opacity: .26; contain: strict; }
+.ambient-circuit-field { display: block; width: 100%; height: 100%; }
+.ambient-circuit { color: #f2a340; }
+.ambient-trail-base, .ambient-trail-glow, .ambient-trail-signal { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.ambient-trail-base { stroke: #52616a; stroke-width: 1; opacity: .2; }
+.ambient-trail-glow { stroke: #f2a340; stroke-width: 3.5; opacity: .045; filter: blur(2px); }
+.ambient-trail-signal { stroke: #d8bd83; stroke-width: .85; opacity: .34; filter: drop-shadow(0 0 1px #f2a34055); }
+.ambient-terminal { fill: #c77727; opacity: .28; filter: drop-shadow(0 0 1px #f2a34033); }
+.ambient-terminal.is-live { fill: #f6bd73; opacity: .6; filter: drop-shadow(0 0 2px #f2a34066) drop-shadow(0 0 4px #c7772733); }
+.ambient-pulse { fill: none; stroke: #f2a340; stroke-width: .9; opacity: .48; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px #f2a34055); }
+body > :not(.ambient-circuits):not(.chapter-index):not(.site-header):not(.scroll-progress):not(.command-dialog):not(.skip-link) { position: relative; z-index: 1; }
 .motion-ready .reveal:not(.is-visible) { opacity: 0; }
 .reveal { opacity: 1; transform: none; transition: none; }
 .reveal.is-visible { opacity: 1; }
@@ -10,4 +19,5 @@ body > :not(.ambient-particles):not(.chapter-index):not(.site-header):not(.scrol
 @media (prefers-reduced-motion: reduce) {
   .motion-ready .reveal:not(.is-visible) { opacity: 1; }
   .hero-product-frame, .carousel-preview, .carousel-copy { will-change: auto; }
+  .ambient-circuits { opacity: .16; }
 }
